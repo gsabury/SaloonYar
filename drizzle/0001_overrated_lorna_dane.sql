@@ -1,0 +1,1 @@
+ALTER TABLE "saloons" ADD COLUMN "logo" varchar(255);

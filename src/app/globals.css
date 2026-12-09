@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* Brand colors come from System Settings: the root layout sets --brand-primary and
+   --brand-secondary, and every shade below is mixed from them. Defaults are the original brand. */
+:root {
+  --brand-primary: #0e4579;
+  --brand-secondary: #f0910a;
+}
+
+@theme inline {
+  --color-primary-50: color-mix(in oklab, var(--brand-primary) 7%, white);
+  --color-primary-100: color-mix(in oklab, var(--brand-primary) 15%, white);
+  --color-primary-200: color-mix(in oklab, var(--brand-primary) 30%, white);
+  --color-primary-300: color-mix(in oklab, var(--brand-primary) 48%, white);
+  --color-primary-400: color-mix(in oklab, var(--brand-primary) 68%, white);
+  --color-primary-500: color-mix(in oklab, var(--brand-primary) 84%, white);
+  --color-primary-600: color-mix(in oklab, var(--brand-primary) 93%, white);
+  --color-primary: var(--brand-primary);
+  --color-primary-700: var(--brand-primary);
+  --color-primary-800: color-mix(in oklab, var(--brand-primary) 80%, black);
+  --color-primary-900: color-mix(in oklab, var(--brand-primary) 60%, black);
+  --color-primary-950: color-mix(in oklab, var(--brand-primary) 40%, black);
+
+  --color-secondary-50: color-mix(in oklab, var(--brand-secondary) 8%, white);
+  --color-secondary-100: color-mix(in oklab, var(--brand-secondary) 20%, white);
+  --color-secondary-200: color-mix(in oklab, var(--brand-secondary) 42%, white);
+  --color-secondary-300: color-mix(in oklab, var(--brand-secondary) 68%, white);
+  --color-secondary: var(--brand-secondary);
+  --color-secondary-500: var(--brand-secondary);
+  --color-secondary-600: color-mix(in oklab, var(--brand-secondary) 87%, black);
+  --color-secondary-700: color-mix(in oklab, var(--brand-secondary) 70%, black);
+}
+
+@theme {
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+  --font-rtl: var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Persian and Pashto use Vazirmatn; English (and other LTR languages) use Roboto. */
+html[dir="rtl"] body {
+  font-family: var(--font-rtl);
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  body {
+    background: #fff;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+@utility card {
+  @apply rounded-2xl border border-slate-200/80 bg-white shadow-sm;
+}
+@utility input {
+  @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-xs outline-none transition placeholder:text-slate-400 focus:border-primary-500 focus:ring-3 focus:ring-primary-100 disabled:bg-slate-100 aria-invalid:border-red-500 aria-invalid:focus:ring-red-100;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-slate-700;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition focus-visible:ring-3 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-primary text-white hover:bg-primary-800 focus-visible:ring-primary-200;
+}
+@utility btn-secondary {
+  @apply btn bg-secondary text-white hover:bg-secondary-600 focus-visible:ring-secondary-200;
+}
+@utility btn-ghost {
+  @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 focus-visible:ring-slate-200;
+}
+@utility btn-danger {
+  @apply btn bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-200;
+}
+@utility icon-btn {
+  @apply inline-flex size-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 focus-visible:ring-3 focus-visible:ring-primary-100 focus-visible:outline-none;
+}
